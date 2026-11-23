@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Noche de brujas</title>
+	<style>
+		/* Fondo de la página */
+		body {
+			background-color: rgb(30,30,30);
+			color: #ffffff;
+			font-family: sans-serif;
+			padding: 20px;
+			margin-top: 200px;
+			margin-left: 650px;
+		}
+
+		/* Título de la historia (solo aplicamos block al label principal) */
+		label[for="texto"] {
+			color: #ff7518; /* Naranja Halloween */
+			font-weight: bold;
+			display: block; /* Hace que baje a su propia línea */
+			margin-top: 5px;
+			margin-bottom: 20px;
+			margin-left: 110px;
+		}
+
+		/* Cuadro de texto y menú desplegable */
+		textarea, select {
+			background-color: #333333;
+			color: #ffffff;
+			border: 1px solid #ff7518;
+			padding: 8px;
+			display: block;
+			margin-bottom: 10px;
+		}
+
+		select {
+			margin-left: 80px;
+		}
+
+		/* Contenedor horizontal para los radios */
+		.puntuacion {
+			display: flex; /* Pone los elementos en fila horizontal */
+			gap: 12px; /* Espacio entre cada número */
+			align-items: center;
+			margin-top: 10px;
+		}
+
+		.puntuacion label {
+			color: #ff7518;
+			font-weight: bold;
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			cursor: pointer;
+		}
+
+		input[type="radio"] {
+			accent-color: #ff7518; /* Hace que el "check" sea naranja */
+			width: 18px;
+			height: 18px;
+			cursor: pointer;
+			margin: 0;
+		}
+
+		/* Botón de enviar */
+		button {
+			background-color: #ff7518;
+			color: #000000;
+			border-radius: 20pt;
+			padding: 10px 20px;
+			font-weight: bold;
+			cursor: pointer;
+			display: block;
+			margin-top: 35px;
+			margin-left: 149px;
+		}
+	</style>
+</head>
+<body>
+	<form action="php/datos.php" method="post">
+		<select name="pelis" id="pelis">
+			<option value="leyenda">Escoja una pelicula</option>
+			<optgroup label="TERROR PSICOLOGICO">
+				<option value="Psicosis">Psicosis</option>
+				<option value="El resplandor">El resplandor</option>
+				<option value="El silencio de los corderos">El silencio de los corderos</option>
+				<option value="El sexto sentido">El sexto sentido</option>
+			</optgroup>
+			<optgroup label="TERROR SOBRENATURAL">
+				<option value="El exorcista">El exorcista</option>
+				<option value="The Conjuring">The Conjuring</option>
+				<option value="Hereditary">Hereditary</option>
+				<option value="Poltergeist">Poltergeist</option>
+			</optgroup>
+			<optgroup label="TERROR GORE">
+				<option value="Saw">Saw</option>
+				<option value="Hostel">Hostel</option>
+				<option value="Terrifier">Terrifier</option>
+				<option value="La plaga">La plaga</option>
+			</optgroup>
+		</select>
+		<br>
+		<label for="texto">HISTORIA DE MIEDO</label>
+		<textarea name="texto" id="texto" rows="14" cols="50">La vieja mecedora del desván llevaba tres años juntando polvo desde que el abuelo murió, pero esta noche no dejaba de chirriar.
+
+Subí las escaleras con la linterna del móvil temblándome en la mano. El frío del pasillo se volvía más denso a cada escalón. Cuando abrí la puerta de madera chirriante, la luz de la linterna iluminó la mecedora: estaba meciéndose con fuerza, al ritmo de una cuna, a pesar de que no había ni una sola corriente de aire.
+
+Traté de convencerme de que era algo lógico, una vibración de la casa, una corriente invisible. Di un paso atrás para bajar a toda prisa, pero entonces el chirrido se detuvo en seco.
+
+Desde la penumbra de la esquina, justo donde la luz del móvil no llegaba a alcanzar, una voz rasposa y ahogada susurró a centímetros de mi oreja:
+
+— "Apaga la luz... a él no le gusta que lo mires."</textarea><br>
+		
+		¿Cuanto miedo te ha dado la historia?<br>
+		
+		<div class="puntuacion">
+			<label><input type="radio" name="puntuacion" value="1"> 1</label>
+			<label><input type="radio" name="puntuacion" value="2"> 2</label>
+			<label><input type="radio" name="puntuacion" value="3"> 3</label>
+			<label><input type="radio" name="puntuacion" value="4"> 4</label>
+			<label><input type="radio" name="puntuacion" value="5"> 5</label>
+			<label><input type="radio" name="puntuacion" value="6"> 6</label>
+			<label><input type="radio" name="puntuacion" value="7"> 7</label>
+			<label><input type="radio" name="puntuacion" value="8"> 8</label>
+			<label><input type="radio" name="puntuacion" value="9"> 9</label>
+			<label><input type="radio" name="puntuacion" value="10"> 10</label>
+		</div>
+
+		<button type="submit" id="enviar" name="enviar">Enviar</button>
+	</form>
+</body>
+</html>
